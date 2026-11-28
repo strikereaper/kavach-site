@@ -89,9 +89,9 @@ const bookHref = page === 'pilot' ? '#book' : u('pilot/');
 <span class="kv-cy" aria-hidden="true" style={`font-family: ${cyFont}; font-size: 17px; color: #5C6075`}><span class="kv-cy-in">{scripts.map((w) => <span>{w}</span>)}</span></span>
 </a>
 <nav class="kv-nav" aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; font-size: 16px; font-weight: 500">
-<a href={u('')} aria-current={page === 'home' ? 'page' : undefined} style={page === 'home' ? navOn : navOff}>Home</a>
+<a href={u('')} data-spy="top" data-on={navOn} data-off={navOff} aria-current={page === 'home' ? 'page' : undefined} style={page === 'home' ? navOn : navOff}>Home</a>
 <div class="kv-dd">
-<a href={page === 'home' ? '#products' : u('') + '#products'} aria-haspopup="true" style={(isProduct ? navOn : navOff) + '; display: inline-flex; align-items: center; gap: 6px'}>Products<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href={page === 'home' ? '#products' : u('') + '#products'} aria-haspopup="true" data-spy="products" data-on={navOn + '; display: inline-flex; align-items: center; gap: 6px'} data-off={navOff + '; display: inline-flex; align-items: center; gap: 6px'} style={(isProduct ? navOn : navOff) + '; display: inline-flex; align-items: center; gap: 6px'}>Products<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 <div class="kv-dd-panel">
 <div style="width: 330px; background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 10px; box-shadow: 0 24px 48px -24px rgba(22, 26, 46, 0.35); padding: 8px; display: flex; flex-direction: column">
 {products.map((p) => (
@@ -100,7 +100,7 @@ const bookHref = page === 'pilot' ? '#book' : u('pilot/');
 </div>
 </div>
 </div>
-<a href={page === 'home' ? '#industries' : u('') + '#industries'} style={navOff}>Industries</a>
+<a href={page === 'home' ? '#industries' : u('') + '#industries'} data-spy="industries" data-on={navOn} data-off={navOff} style={navOff}>Industries</a>
 <a href={u('dpdp/')} aria-current={page === 'dpdp' ? 'page' : undefined} style={page === 'dpdp' ? navOn : navOff}>Security &amp; DPDP</a>
 <a href={pricingHref} aria-current={page === 'pilot' ? 'page' : undefined} style={page === 'pilot' ? navOn : navOff}>Pricing</a>
 <a class="kv-btn" href={bookHref} style="background: #1E2C6B; color: #FBFAF5; text-decoration: none; padding: 11px 18px; border-radius: 6px; font-weight: 600">Book a demo</a>
@@ -123,5 +123,31 @@ const bookHref = page === 'pilot' ? '#book' : u('pilot/');
 </footer>
 
 </div>
+{page === 'home' && (
+<script>
+  // On the home page, underline the menu item for the section in view: Products, Industries, or Home.
+  const links = Array.from(document.querySelectorAll<HTMLElement>('.kv-nav [data-spy]'));
+  const set = (which: string) => {
+    for (const a of links) {
+      const on = a.dataset.spy === which;
+      a.setAttribute('style', (on ? a.dataset.on : a.dataset.off) || '');
+      if (a.dataset.spy !== 'top') on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+    }
+  };
+  const update = () => {
+    const line = 120; // just below the sticky header
+    let current = 'top';
+    // Look the sections up each time: the interactive ones are redrawn after the page loads.
+    for (const id of ['products', 'industries']) {
+      const r = document.getElementById(id)?.getBoundingClientRect();
+      if (r && r.top <= line && r.bottom > line) current = id;
+    }
+    set(current);
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('hashchange', update);
+  update();
+</script>
+)}
 </body>
 </html>

@@ -1,10 +1,12 @@
 /* Site styles, merged from the design canvas. Colours: indigo #1E2C6B = protected, vermilion #C2410C = detected, khadi #F4F1E8 = ground. */
 body{margin:0;background:#F4F1E8}
+/* In-page jumps stop below the sticky header. */
+[id]{scroll-margin-top:84px}
 .kv-gridbg{position:absolute;top:0;left:0;right:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle at 1px 1px,#CBC4B1 1.1px,transparent 1.6px);background-size:24px 24px;-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 100%);mask-image:linear-gradient(to bottom,#000 45%,transparent 100%)}
 a{color:#1E2C6B;text-underline-offset:3px}a:hover{color:#141C45}
 ::selection{background:#1E2C6B;color:#F4F1E8}
 :focus-visible{outline:2px solid #C2410C;outline-offset:3px;border-radius:4px}
-.kv-nav > a:hover,.kv-dd > a:hover{color:#1E2C6B !important;text-decoration:underline !important}
+.kv-nav > a:not(.kv-btn):hover,.kv-dd > a:hover{color:#1E2C6B !important;text-decoration:underline !important}
 .kv-foot a:hover{color:#1E2C6B !important;text-decoration:underline !important}
 .kv-dd{position:relative}
 .kv-dd-panel{display:none;position:absolute;top:100%;left:-16px;padding-top:12px;z-index:50}
@@ -42,6 +44,7 @@ details[open] .kv-plus{transform:rotate(45deg)}
 @keyframes kv-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes kv-headline{to{border-bottom-color:#D9D3C3;background:rgba(244,241,232,.97)}}
 @media (prefers-reduced-motion: no-preference){
+html{scroll-behavior:smooth}
 .kv-cy-in{animation:kv-cy 27s cubic-bezier(.7,0,.3,1) infinite}
 .kv-live .pii-bar{animation:kv-ink 9s infinite both}
 .kv-live .pii-tok{animation:kv-tok 9s infinite both}
