@@ -1,0 +1,78 @@
+<!-- HERO + FORM -->
+<!--island:form--><section id="book" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<nav aria-label="Breadcrumb" style="font-size: 15px; color: #5C6075"><a href="~/" style="color: #454A60">Home</a> <span aria-hidden="true">/</span> <span aria-current="page" style="color: #1E2C6B; font-weight: 600">Demo &amp; pricing</span></nav>
+<h1 style="margin: 0; font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: clamp(42px, 5.2vw, 68px); line-height: 0.98; letter-spacing: -0.02em; text-wrap: balance">See Kavach working on your own data.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #454A60">Start with a 30-minute demo. If it fits, we’ll run a free 90-day pilot inside your environment, on your real calls, documents, DMS archives or AI traffic. Your data, and the PII in it, never comes to us.</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 2px solid #161A2E">
+<li style="display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #D9D3C3"><span style="font-family: 'Anek Latin Variable', sans-serif; font-stretch: 85%; font-size: 28px; font-weight: 650; color: #9A3412; line-height: 1; min-width: 20px">1</span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 18px">A short demo</strong><span style="font-size: 16px; line-height: 1.55; color: #454A60">We show Kavach on examples close to your business and answer your questions.</span></span></li>
+<li style="display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #D9D3C3"><span style="font-family: 'Anek Latin Variable', sans-serif; font-stretch: 85%; font-size: 28px; font-weight: 650; color: #9A3412; line-height: 1; min-width: 20px">2</span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 18px">A pilot in your environment</strong><span style="font-size: 16px; line-height: 1.55; color: #454A60">We set it up with your IT team and you run it on real data for 90 days, free.</span></span></li>
+<li style="display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #D9D3C3"><span style="font-family: 'Anek Latin Variable', sans-serif; font-stretch: 85%; font-size: 28px; font-weight: 650; color: #9A3412; line-height: 1; min-width: 20px">3</span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 18px">A clear result</strong><span style="font-size: 16px; line-height: 1.55; color: #454A60">You see exactly how much PII Kavach caught compared with what you use today.</span></span></li>
+</ol>
+</div>
+<div style="flex: 1 1 440px; min-width: 0">
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+<form style="background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 30px 60px -36px rgba(22, 26, 46, 0.3)">
+<h2 style="margin: 0; font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: 32px; line-height: 1.05">Talk to us</h2>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 15px; font-weight: 600; padding: 0; margin-bottom: 10px">I’d like</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{wants}}" as="w" hint-placeholder-count="3"><button type="button" aria-pressed="{{w.on}}" onClick="{{w.pick}}" style="{{w.style}}">{{w.label}}</button></sc-for>
+</div>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Name<input type="text" name="name" required autocomplete="name" style="font: inherit; font-weight: 400; font-size: 17px; padding: 12px 14px; border: 1px solid #A9A291; border-radius: 6px; background: #FFFFFF; color: #161A2E"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Work email<input type="email" name="email" required autocomplete="email" style="font: inherit; font-weight: 400; font-size: 17px; padding: 12px 14px; border: 1px solid #A9A291; border-radius: 6px; background: #FFFFFF; color: #161A2E"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Company<input type="text" name="company" required autocomplete="organization" style="font: inherit; font-weight: 400; font-size: 17px; padding: 12px 14px; border: 1px solid #A9A291; border-radius: 6px; background: #FFFFFF; color: #161A2E"></label>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-size: 15px; font-weight: 600; padding: 0; margin-bottom: 10px">What would you like to protect?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{needs}}" as="n" hint-placeholder-count="5"><button type="button" aria-pressed="{{n.on}}" onClick="{{n.pick}}" style="{{n.style}}">{{n.label}}</button></sc-for>
+</div>
+</fieldset>
+<button class="kv-btn" type="button" onClick="{{submit}}" style="font: inherit; font-weight: 600; font-size: 17px; background: #1E2C6B; color: #FBFAF5; border: 0; border-radius: 6px; padding: 15px; cursor: pointer">{{sendLabel}}</button>
+<p style="margin: 0; font-size: 14px; color: #5C6075">We only use these details to reply to your request.</p>
+</form>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 10px; padding: 40px 32px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<svg aria-hidden="true" width="44" height="48" viewBox="0 0 26 28" fill="none"><path d="M13 1.5l11 4v8c0 6.2-4.6 11.2-11 13-6.4-1.8-11-6.8-11-13v-8z" stroke="#1E2C6B" stroke-width="2" stroke-linejoin="round"></path><path d="M8 14l3.5 3.5L18.5 10" stroke="#1E2C6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h2 style="margin: 0; font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: 32px; line-height: 1.05">Thanks, we’ll be in touch.</h2>
+<sc-if value="{{viaRelay}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #454A60">Your request has reached us. We’ll reply within one working day about {{wantLabel}}, focused on {{needLabel}}. If you don’t hear from us, write to <a href="mailto:pii.kavach@gmail.com" style="color: #1E2C6B; font-weight: 600">pii.kavach@gmail.com</a>.</p></sc-if><sc-if value="{{viaMail}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #454A60">Your email app should open with the request ready to send. Once it reaches us, we’ll reply within one working day about {{wantLabel}}, focused on {{needLabel}}. If nothing opened, write to <a href="mailto:pii.kavach@gmail.com" style="color: #1E2C6B; font-weight: 600">pii.kavach@gmail.com</a>.</p></sc-if>
+<button class="kv-btn2" type="button" onClick="{{reset}}" style="font: inherit; font-weight: 600; font-size: 16px; background: transparent; color: #161A2E; border: 1px solid #161A2E; border-radius: 6px; padding: 11px 18px; cursor: pointer">Change my request</button>
+</div>
+</sc-if>
+</div>
+</section><!--/island:form-->
+
+<!-- PRICING -->
+<section id="pricing" style="border-top: 1px solid #D9D3C3; background: rgba(239, 235, 224, 0.72)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 36px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; display: flex; align-items: baseline; gap: 12px; padding-top: 12px; font-size: 15px; font-weight: 600"><span class="kv-sh-line" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #161A2E; transform-origin: 0 50%"></span><span class="kv-cy" aria-hidden="true" style="font-family: 'Anek Devanagari Variable', 'Anek Kannada Variable', 'Anek Tamil Variable', 'Anek Telugu Variable', 'Anek Malayalam Variable', 'Anek Bangla Variable', 'Anek Gujarati Variable', 'Anek Gurmukhi Variable', 'Noto Naskh Arabic', sans-serif; font-size: 18px; color: #1E2C6B"><span class="kv-cy-in"><span>०१</span><span>೦೧</span><span>௦௧</span><span>౦౧</span><span>൦൧</span><span>০১</span><span>૦૧</span><span>੦੧</span><span>۰۱</span><span>०१</span></span></span><span>Pricing</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04; letter-spacing: -0.015em">Pricing that fits your business.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #454A60">Every company protects different data at a different scale, so we price around the products you need and the size of your operation. It’s one yearly licence with no charge per call, page or request.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #454A60">Tell us a little about your needs and we’ll send you a quote.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; background: #1E2C6B; color: #FBFAF5; border-radius: 10px; padding: 30px; display: flex; flex-direction: column; gap: 16px">
+<strong style="font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: 30px; line-height: 1.05">Get a quote</strong>
+<span style="font-size: 16px; line-height: 1.6; color: #C9CDE0">Fill in the short form at the top of this page and choose “Pricing”. We reply within one working day.</span>
+<a class="kv-btn" href="#book" style="align-self: flex-start; background: #F4F1E8; color: #141C45; text-decoration: none; padding: 13px 22px; border-radius: 6px; font-weight: 600">Request pricing</a>
+<span style="font-size: 15px; color: #C9CDE0">Or write to us at <a href="mailto:pii.kavach@gmail.com?subject=Kavach%20pricing%20request" style="color: #FBFAF5; font-weight: 600">pii.kavach@gmail.com</a></span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section style="max-width: 900px; margin: 0 auto; padding: 96px 24px 104px; display: flex; flex-direction: column; gap: 12px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 18px; margin-bottom: 16px">
+<div style="position: relative; display: flex; align-items: baseline; gap: 12px; padding-top: 12px; font-size: 15px; font-weight: 600"><span class="kv-sh-line" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #161A2E; transform-origin: 0 50%"></span><span class="kv-cy" aria-hidden="true" style="font-family: 'Anek Devanagari Variable', 'Anek Kannada Variable', 'Anek Tamil Variable', 'Anek Telugu Variable', 'Anek Malayalam Variable', 'Anek Bangla Variable', 'Anek Gujarati Variable', 'Anek Gurmukhi Variable', 'Noto Naskh Arabic', sans-serif; font-size: 18px; color: #1E2C6B"><span class="kv-cy-in"><span>०२</span><span>೦೨</span><span>௦௨</span><span>౦౨</span><span>൦൨</span><span>০২</span><span>૦૨</span><span>੦੨</span><span>۰۲</span><span>०२</span></span></span><span>Questions</span></div>
+<h2 style="margin: 0; font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.015em">Before you start</h2>
+</div>
+<details style="background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 8px; padding: 18px 22px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600">Do we need an AI team to use Kavach?<span class="kv-plus" aria-hidden="true" style="font-size: 22px; color: #1E2C6B">+</span></summary><p style="margin: 12px 0 0; font-size: 16.5px; line-height: 1.6; color: #454A60">No. Kavach works out of the box. Your IT team installs it with our help, and your compliance team decides which PII to redact.</p></details>
+<details style="background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 8px; padding: 18px 22px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600">What does it need to run?<span class="kv-plus" aria-hidden="true" style="font-size: 22px; color: #1E2C6B">+</span></summary><p style="margin: 12px 0 0; font-size: 16.5px; line-height: 1.6; color: #454A60">Standard servers are enough for most uses. Live call protection and large document volumes run best with one GPU server. We work out the right size with you during the pilot.</p></details>
+<details style="background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 8px; padding: 18px 22px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600">Can it recognise our own ID formats?<span class="kv-plus" aria-hidden="true" style="font-size: 22px; color: #1E2C6B">+</span></summary><p style="margin: 12px 0 0; font-size: 16.5px; line-height: 1.6; color: #454A60">Yes. Policy numbers, claim numbers and customer IDs can be added quickly. New languages or document types are part of a custom plan.</p></details>
+<details style="background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 8px; padding: 18px 22px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600">Does our data come to you during the pilot?<span class="kv-plus" aria-hidden="true" style="font-size: 22px; color: #1E2C6B">+</span></summary><p style="margin: 12px 0 0; font-size: 16.5px; line-height: 1.6; color: #454A60">Never. The pilot runs inside your environment, exactly like the full product. <a href="~/dpdp/">More about security</a>.</p></details>
+</section>

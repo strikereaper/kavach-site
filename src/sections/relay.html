@@ -1,0 +1,105 @@
+<!-- HERO -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 48px; display: flex; flex-direction: column; gap: 22px">
+<nav aria-label="Breadcrumb" style="font-size: 15px; color: #5C6075"><a href="~/" style="color: #454A60">Home</a> <span aria-hidden="true">/</span> <a href="~/#products" style="color: #454A60">Products</a> <span aria-hidden="true">/</span> <span aria-current="page" style="color: #1E2C6B; font-weight: 600">AI agents</span></nav>
+<h1 style="margin: 0; font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: clamp(42px, 5.6vw, 72px); line-height: 0.98; letter-spacing: -0.02em; max-width: 960px; text-wrap: balance">Use AI on your data, without leaking PII.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #454A60; max-width: 760px">AI assistants need context from customer, employee and company records to be useful. Kavach redacts the PII in that context before it reaches outside AI models, tools or partners. The AI still does its job, and the personal data stays private.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="kv-btn" href="~/pilot/" style="background: #1E2C6B; color: #FBFAF5; text-decoration: none; padding: 15px 24px; border-radius: 6px; font-weight: 600; font-size: 17px">Book a demo</a>
+<a class="kv-btn2" href="#how" style="color: #161A2E; text-decoration: none; padding: 14px 24px; border-radius: 6px; font-weight: 600; font-size: 17px; border: 1px solid #161A2E">How it works</a>
+</div>
+</section>
+
+<!-- DEMO -->
+<!--island:demo--><section style="max-width: 1200px; margin: 0 auto; padding: 8px 24px 96px">
+<div style="background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 30px 60px -36px rgba(22, 26, 46, 0.3)">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; font-weight: 600; color: #5C6075">Your support assistant writes</span>
+<p style="margin: 0; font-size: 19px; line-height: 1.7">Book a follow-up for Rohit Sharma (PAN ABCPS1234K, phone 98860 22113) at the Whitefield branch on Friday. His policy HX-55120-90011 renews next month.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #E5E0D3; padding-top: 18px">
+<strong style="font-size: 17px">See what each destination receives:</strong>
+<div role="group" aria-label="Destination" style="display: flex; flex-wrap: wrap; gap: 3px; background: #F4F1E8; border: 1px solid #D9D3C3; border-radius: 7px; padding: 3px">
+<sc-for list="{{dests}}" as="d" hint-placeholder-count="4"><button type="button" aria-pressed="{{d.on}}" onClick="{{d.pick}}" style="{{d.style}}">{{d.label}}</button></sc-for>
+</div>
+</div>
+<div style="background: #F4F1E8; border: 1px solid #D9D3C3; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 600; color: #9A3412">{{destTitle}}</span>
+<p style="margin: 0; font-size: 19px; line-height: 1.9"><sc-for list="{{segs}}" as="g" hint-placeholder-count="9"><span style="{{g.style}}">{{g.text}}</span></sc-for></p>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #454A60">{{destNote}}</p>
+</div>
+</section><!--/island:demo-->
+
+<!-- HOW -->
+<section id="how" style="border-top: 1px solid #D9D3C3; background: rgba(239, 235, 224, 0.72)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 36px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; display: flex; align-items: baseline; gap: 12px; padding-top: 12px; font-size: 15px; font-weight: 600"><span class="kv-sh-line" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #161A2E; transform-origin: 0 50%"></span><span class="kv-cy" aria-hidden="true" style="font-family: 'Anek Devanagari Variable', 'Anek Kannada Variable', 'Anek Tamil Variable', 'Anek Telugu Variable', 'Anek Malayalam Variable', 'Anek Bangla Variable', 'Anek Gujarati Variable', 'Anek Gurmukhi Variable', 'Noto Naskh Arabic', sans-serif; font-size: 18px; color: #1E2C6B"><span class="kv-cy-in"><span>०१</span><span>೦೧</span><span>௦௧</span><span>౦౧</span><span>൦൧</span><span>০১</span><span>૦૧</span><span>੦੧</span><span>۰۱</span><span>०१</span></span></span><span>How it works</span></div>
+<h2 style="margin: 0; font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04; letter-spacing: -0.015em; max-width: 820px">A privacy checkpoint between your AI and the outside world.</h2>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0 36px">
+<li class="rv" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-top: 2px solid #161A2E"><span style="font-family: 'Anek Latin Variable', sans-serif; font-stretch: 85%; font-size: 36px; font-weight: 650; color: #9A3412; line-height: 1">1</span><strong style="font-size: 19px">Your AI sends a request</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">To an outside AI model, a business tool or a partner’s system, exactly as it does today.</span></li>
+<li class="rv" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-top: 2px solid #161A2E"><span style="font-family: 'Anek Latin Variable', sans-serif; font-stretch: 85%; font-size: 36px; font-weight: 650; color: #9A3412; line-height: 1">2</span><strong style="font-size: 19px">Kavach hides the personal details</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">PII like names, IDs and account numbers is swapped for placeholders, following the rules you set for that destination.</span></li>
+<li class="rv" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-top: 2px solid #161A2E"><span style="font-family: 'Anek Latin Variable', sans-serif; font-stretch: 85%; font-size: 36px; font-weight: 650; color: #9A3412; line-height: 1">3</span><strong style="font-size: 19px">The answer comes back complete</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">Kavach puts the real details back for the people allowed to see them. The outside model never saw them.</span></li>
+</ol>
+</div>
+</section>
+
+<!-- BENEFITS -->
+<section style="border-top: 1px solid #D9D3C3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 36px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; display: flex; align-items: baseline; gap: 12px; padding-top: 12px; font-size: 15px; font-weight: 600"><span class="kv-sh-line" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #161A2E; transform-origin: 0 50%"></span><span class="kv-cy" aria-hidden="true" style="font-family: 'Anek Devanagari Variable', 'Anek Kannada Variable', 'Anek Tamil Variable', 'Anek Telugu Variable', 'Anek Malayalam Variable', 'Anek Bangla Variable', 'Anek Gujarati Variable', 'Anek Gurmukhi Variable', 'Noto Naskh Arabic', sans-serif; font-size: 18px; color: #1E2C6B"><span class="kv-cy-in"><span>०२</span><span>೦೨</span><span>௦௨</span><span>౦౨</span><span>൦൨</span><span>০২</span><span>૦૨</span><span>੦੨</span><span>۰۲</span><span>०२</span></span></span><span>Why teams choose it</span></div>
+<h2 style="margin: 0; font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04; letter-spacing: -0.015em; max-width: 820px">Say yes to AI projects your security team used to block.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px">
+<div class="rv" style="background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 19px">Works with your AI models</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">Use the AI models and tools you already rely on. Your developers change one setting, not their code.</span></div>
+<div class="rv" style="background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 19px">Clear rules for every destination</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">Decide what outside models, internal tools and partner companies are each allowed to see.</span></div>
+<div class="rv" style="background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 19px">Answers stay accurate</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">Kavach keeps the context the AI needs and redacts only the PII, so answer quality doesn’t drop.</span></div>
+<div class="rv" style="background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 19px">Proof for your auditors</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">Every request is recorded, so you can show what left your network and what was protected.</span></div>
+</div>
+</div>
+</section>
+
+<!-- USE CASES -->
+<section style="border-top: 1px solid #D9D3C3; background: rgba(239, 235, 224, 0.72)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; display: flex; align-items: baseline; gap: 12px; padding-top: 12px; font-size: 15px; font-weight: 600"><span class="kv-sh-line" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #161A2E; transform-origin: 0 50%"></span><span class="kv-cy" aria-hidden="true" style="font-family: 'Anek Devanagari Variable', 'Anek Kannada Variable', 'Anek Tamil Variable', 'Anek Telugu Variable', 'Anek Malayalam Variable', 'Anek Bangla Variable', 'Anek Gujarati Variable', 'Anek Gurmukhi Variable', 'Noto Naskh Arabic', sans-serif; font-size: 18px; color: #1E2C6B"><span class="kv-cy-in"><span>०३</span><span>೦೩</span><span>௦௩</span><span>౦౩</span><span>൦൩</span><span>০৩</span><span>૦૩</span><span>੦੩</span><span>۰۳</span><span>०३</span></span></span><span>Where it helps</span></div>
+<h2 style="margin: 0; font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04; letter-spacing: -0.015em">Built for the AI you’re already rolling out.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0 36px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-top: 1px solid #C9C3B3"><strong style="font-size: 19px">Customer support assistants</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">Resolve refunds, claims and queries with AI while account details stay inside.</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-top: 1px solid #C9C3B3"><strong style="font-size: 19px">Underwriting and credit copilots</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">Let AI review applications and reports without learning who applied.</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-top: 1px solid #C9C3B3"><strong style="font-size: 19px">Working with partners’ AI</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">When your AI talks to an insurer’s or lender’s AI, share only what the deal requires.</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-top: 1px solid #C9C3B3"><strong style="font-size: 19px">Internal knowledge assistants</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">Let staff search tickets, emails and files with AI, without customer details in the answers.</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-top: 1px solid #C9C3B3"><strong style="font-size: 19px">WhatsApp and chat assistants</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">Customers chat in Hinglish or their own language, and their details stay private.</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-top: 1px solid #C9C3B3"><strong style="font-size: 19px">Clean logs and records</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">AI conversation logs are stored without PII in them.</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-top: 1px solid #C9C3B3"><strong style="font-size: 19px">Training and fine-tuning your own models</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">Redact PII from old records in your DMS, tickets and emails, then use them to train or fine-tune models safely.</span></div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-top: 1px solid #C9C3B3"><strong style="font-size: 19px">HR and internal assistants</strong><span style="font-size: 16px; line-height: 1.6; color: #454A60">Let employees use AI on HR, finance and vendor documents without exposing colleagues’ PII.</span></div>
+</div>
+</div>
+</section>
+
+<!-- OTHER PRODUCTS -->
+<section style="border-top: 1px solid #D9D3C3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: 32px; line-height: 1.1">Kavach also protects</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+<a class="kv-tile" href="~/voice/" style="text-decoration: none; color: #161A2E; background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 20px">Calls →</strong><span style="font-size: 16px; line-height: 1.55; color: #454A60">Private call recordings that stay useful.</span></a>
+<a class="kv-tile" href="~/vision/" style="text-decoration: none; color: #161A2E; background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 20px">Documents →</strong><span style="font-size: 16px; line-height: 1.55; color: #454A60">Share documents, not identities.</span></a>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section style="position: relative; overflow: hidden; background: #141C45; color: #ECE8DC">
+<div class="kv-scales" aria-hidden="true"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
+<h2 style="margin: 0; font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: clamp(32px, 4vw, 50px); line-height: 1.04">Protect your first AI assistant this month.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C9CDE0">Free 90-day pilot inside your own environment. Your data never comes to us.</p>
+</div>
+<a class="kv-btn" href="~/pilot/" style="background: #F4F1E8; color: #141C45; text-decoration: none; padding: 16px 26px; border-radius: 6px; font-weight: 600; font-size: 17px">Book a demo</a>
+</div>
+</section>

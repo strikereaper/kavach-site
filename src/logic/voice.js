@@ -1,49 +1,43 @@
-// Demo state and values for this page's interactive parts.
-// renderVals() returns the values its templates in src/templates/voice/ read.
+// Demo state for this page. renderVals() returns the values read by the {{holes}}
+// in src/sections/voice.html. Converted from the design canvas.
 import { DCLogic } from '../lib/dc';
 
 export class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { prot: true, sound: 'beep' };
+    this.state = { mode: 'beep' };
   }
   renderVals() {
-    const s = this.state;
-    const segOn = 'font: inherit; font-size: 14px; font-weight: 600; padding: 9px 14px; min-height: 40px; border: 0; border-radius: 5px; cursor: pointer; background: var(--kv-indigo); color: var(--kv-paper); transition: background-color .2s ease-out, color .2s ease-out';
-    const segOff = 'font: inherit; font-size: 14px; font-weight: 500; padding: 9px 14px; min-height: 40px; border: 0; border-radius: 5px; cursor: pointer; background: transparent; color: var(--kv-ink-2); transition: background-color .2s ease-out, color .2s ease-out';
-    const m = s.prot ? s.sound : 'original';
+    const m = this.state.mode;
     const bars = [];
     for (let i = 0; i < 80; i++) {
-      const h = 14 + Math.round(Math.abs(Math.sin(i * 1.7) * 44 + Math.cos(i * 0.6) * 24));
-      const r = (i >= 22 && i <= 36) || (i >= 52 && i <= 61);
+      const h = 14 + Math.round(Math.abs(Math.sin(i * 1.7) * 40 + Math.cos(i * 0.6) * 22));
+      const r = (i >= 24 && i <= 38) || (i >= 54 && i <= 63);
       let hh = h;
-      let c = 'var(--kv-stone)';
+      let c = '#B9B3A3';
       if (r) {
-        if (m === 'original') { c = 'var(--kv-vermilion)'; }
-        else if (m === 'beep') { hh = 12; c = 'var(--kv-indigo)'; }
-        else if (m === 'silence') { hh = 2; c = 'var(--kv-indigo)'; }
-        else { hh = Math.round(h * 0.5); c = 'var(--kv-indigo)'; }
+        if (m === 'original') { c = '#C2410C'; }
+        else if (m === 'beep') { hh = 12; c = '#1E2C6B'; }
+        else if (m === 'silence') { hh = 2; c = '#C9C3B3'; }
+        else { hh = Math.round(h * 0.55); c = '#3A4A94'; }
       }
-      bars.push({ style: 'flex: 1 1 0; max-width: 7px; height: ' + hh + 'px; border-radius: 3px; background: ' + c + '; transition: height .3s ease-out, background-color .3s ease-out; animation-delay: -' + ((i * 0.137) % 1.1).toFixed(2) + 's' });
+      bars.push({ style: 'flex: 0 0 6px; height: ' + hh + 'px; border-radius: 3px; background: ' + c });
     }
-    const sounds = [['beep', 'Beep'], ['silence', 'Silence'], ['voice', 'Voice-over']].map((o) => ({
-      label: o[1], on: s.sound === o[0], style: s.sound === o[0] ? segOn : segOff, pick: () => this.setState({ sound: o[0] })
-    }));
-    const spoken = { original: 'paanch shoonya ek, zero zero two three', beep: '[tone]', silence: '[silence]', voice: '“number withheld”' }[m];
-    const spoken2 = { original: 'A B C P K one two three four F', beep: '[tone]', silence: '[silence]', voice: '“ID withheld”' }[m];
+    const on = 'font: inherit; font-size: 15px; font-weight: 600; padding: 9px 14px; min-height: 42px; border: 0; border-radius: 5px; cursor: pointer; background: #1E2C6B; color: #FBFAF5';
+    const off = 'font: inherit; font-size: 15px; font-weight: 500; padding: 9px 14px; min-height: 42px; border: 0; border-radius: 5px; cursor: pointer; background: transparent; color: #454A60';
+    const opts = [['original', 'Original'], ['beep', 'Beep'], ['silence', 'Silence'], ['voice', 'Voice-over']];
+    const styles = opts.map((o) => ({ label: o[1], on: m === o[0], style: m === o[0] ? on : off, pick: () => this.setState({ mode: o[0] }) }));
+    const spoken = { original: 'paanch shoonya ek, zero zero two three', beep: 'beep', silence: 'silence', voice: '“number withheld”' }[m];
+    const spoken2 = { original: 'A B C P K one two three four K', beep: 'beep', silence: 'silence', voice: '“ID withheld”' }[m];
+    const chip = m === 'original'
+      ? 'background: rgba(194, 65, 12, 0.12); border-bottom: 2px solid #C2410C; padding: 0 3px'
+      : 'background: #1E2C6B; color: #F4F1E8; padding: 2px 9px; border-radius: 3px; font-family: "JetBrains Mono Variable", monospace; font-size: 15px; white-space: nowrap';
     const notes = {
-      original: 'The raw call. Vermilion marks what Kavach detected: an account number read out in Hindi digits and a PAN spelled letter by letter.',
-      beep: 'A steady tone covers each sensitive word. Listeners know something was removed and the call keeps its rhythm.',
-      silence: 'The words are muted. Best for archives that will be transcribed again or fed into speech analytics.',
-      voice: 'A neutral synthetic voice says what was removed, in the language of the call. Natural for listeners and for voice-bot training.'
+      original: 'The original call: an account number read out in Hindi and a PAN spelled letter by letter.',
+      beep: 'A short tone covers each detail. Listeners know something was removed, and the call keeps its rhythm.',
+      silence: 'The detail is muted. A good fit for archives and speech analytics.',
+      voice: 'A neutral voice says what was removed, in the language of the call. It sounds natural to listeners.'
     };
-    return {
-      prot: s.prot, raw: !s.prot,
-      rawBtn: s.prot ? segOff : segOn, protBtn: s.prot ? segOn : segOff,
-      showRaw: () => this.setState({ prot: false }),
-      showProt: () => this.setState({ prot: true }),
-      sounds: sounds, bars: bars, spoken: spoken, spoken2: spoken2, note: notes[m],
-      spanStyle: s.prot ? 'background: var(--kv-indigo); color: var(--kv-khadi); padding: 3px 9px; border-radius: 3px; font-family: "JetBrains Mono Variable", monospace; font-size: 15px; white-space: nowrap' : 'background: rgba(194, 65, 12, 0.12); border-bottom: 2px solid var(--kv-vermilion); padding: 0 3px'
-    };
+    return { styles: styles, bars: bars, spoken: spoken, spoken2: spoken2, chip: chip, styleNote: notes[m] };
   }
 }

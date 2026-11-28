@@ -1,0 +1,21 @@
+---
+/**
+ * Renders one page from its section file (src/sections/<name>.html) and demo logic (src/logic/<name>.js).
+ * The page metadata (title, description, grid height, footer lines) comes from src/sections/meta.json.
+ */
+import Base from '../layouts/Base.astro';
+import { renderPage } from '../lib/dc';
+import meta from '../sections/meta.json';
+
+interface Props {
+  name: 'index' | 'relay' | 'voice' | 'vision' | 'dpdp' | 'pilot';
+  src: string;
+  logic: new (props: Record<string, unknown>) => import('../lib/dc').DCLogic;
+}
+const { name, src, logic } = Astro.props;
+const m = (meta as Record<string, any>)[name];
+const html = renderPage(new logic({}), src);
+---
+<Base title={m.title} description={m.description} page={name === 'index' ? 'home' : name} grid={m.grid} font={m.rootFont} tagline={m.tagline} note={m.note}>
+<Fragment set:html={html} />
+</Base>

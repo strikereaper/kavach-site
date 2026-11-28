@@ -1,17 +1,20 @@
 /**
- * A very small template runtime for the interactive demos.
+ * A very small template runtime for the pages.
  *
- * Templates live in src/templates/<page>/<name>.html and use three things:
+ * Each page's markup lives in src/sections/<page>.html and can use:
  *   {{ path }}                         a value from renderVals(), HTML-escaped
  *   <sc-for list="{{ xs }}" as="x">    repeat for each item, with {{ x.field }} inside
  *   <sc-if value="{{ flag }}">         render only when the value is truthy
  *   onClick="{{ handler }}"            call a function from renderVals() on click
+ *   href="~/voice/"                    a link inside the site (works on GitHub Pages and a custom domain)
+ *   <!--island:name--> … <!--/island:name-->
+ *                                      a part that updates in the browser when the demo state changes
  *
- * Each page has a logic class in src/logic/<page>.js. Its renderVals() returns
- * the values the templates read. At build time every template is rendered to
- * static HTML (good for search engines and first paint). In the browser, mount()
- * re-renders the elements marked data-island="<name>" whenever setState() runs.
+ * Each page has a logic class in src/logic/<page>.js. At build time the whole section file is
+ * rendered to static HTML (good for search engines and first paint). In the browser, mount()
+ * re-renders only the islands, and only when their output actually changes.
  */
+import { u } from './url';
 
 type Node = string | { kind: 'for' | 'if'; path: string; as?: string; children: Node[] };
 type Handler = () => void;
@@ -91,21 +94,23 @@ export function render(nodes: Node[], scope: any, register: (fn: Handler) => num
     .join('');
 }
 
-const nameOf = (key: string) => key.replace(/^.*\//, '').replace(/\.html$/, '');
+const ISLAND = /<!--island:(\w+)-->([\s\S]*?)<!--\/island:\1-->/g;
 
-/** Build time: render every template of a page to plain HTML. */
-export function renderAll(component: DCLogic, templates: Record<string, string>) {
-  const values = component.renderVals();
-  const out: Record<string, string> = {};
-  for (const [key, src] of Object.entries(templates)) out[nameOf(key)] = render(parse(src), values, () => -1);
-  return out;
+/** Resolve ~/ links against the site's base path. */
+const links = (src: string) => src.replace(/href="~\/([^"]*)"/g, (_, p) => `href="${u(p)}"`);
+
+/** Build time: render a whole section file to plain HTML, with each island in a wrapper the browser can find. */
+export function renderPage(component: DCLogic, src: string) {
+  const marked = links(src).replace(ISLAND, (_, name, inner) => `<div data-island="${name}" style="display: contents">${inner}</div>`);
+  return render(parse(marked), component.renderVals(), () => -1);
 }
 
 /** Browser: wire up clicks and re-render the islands when state changes. */
-export function mount(component: DCLogic, templates: Record<string, string>) {
+export function mount(component: DCLogic, src: string) {
   const parsed: Record<string, Node[]> = {};
-  for (const [key, src] of Object.entries(templates)) parsed[nameOf(key)] = parse(src);
+  for (const [, name, inner] of links(src).matchAll(ISLAND)) parsed[name] = parse(inner);
   const islands = Array.from(document.querySelectorAll<HTMLElement>('[data-island]'));
+  const last = new Map<HTMLElement, string>();
   let handlers: Handler[] = [];
 
   const draw = () => {
@@ -117,7 +122,17 @@ export function mount(component: DCLogic, templates: Record<string, string>) {
     const values = component.renderVals();
     for (const el of islands) {
       const nodes = parsed[el.dataset.island as string];
-      if (nodes) el.innerHTML = render(nodes, values, register);
+      if (!nodes) continue;
+      const next = render(nodes, values, register);
+      if (last.get(el) === next) continue;
+      // Keep what the visitor has typed when an island with form fields re-renders.
+      const typed = new Map<string, string>();
+      el.querySelectorAll<HTMLInputElement>('input[name], textarea[name]').forEach((f) => typed.set(f.name, f.value));
+      el.innerHTML = next;
+      last.set(el, next);
+      el.querySelectorAll<HTMLInputElement>('input[name], textarea[name]').forEach((f) => {
+        if (typed.has(f.name)) f.value = typed.get(f.name) as string;
+      });
     }
     if (activeIndex != null && activeIsland) {
       document.querySelector<HTMLElement>(`[data-island="${activeIsland}"] [data-h="${activeIndex}"]`)?.focus();

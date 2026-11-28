@@ -1,14 +1,16 @@
 /**
- * Site-wide settings. Edit these before going live.
+ * Site-wide settings.
  */
 export const config = {
-  /** Where pilot requests are sent if no form endpoint is set (opens the visitor's email app). */
-  contactEmail: 'pilot@example.com',
+  /** Where demo and pricing requests go. Also used for the email fallback and the links on the page. */
+  contactEmail: 'pii.kavach@gmail.com',
 
   /**
-   * Optional: a URL that accepts a JSON POST of the pilot form
-   * (for example a Cloudflare Worker you run, or a form service).
-   * Leave empty to use the email fallback above.
+   * Form relay that emails each request to contactEmail, so visitors don't need an email app.
+   * FormSubmit (formsubmit.co) is free and needs no account: the first request sends a one-time
+   * activation email to contactEmail, which must be confirmed. After that, FormSubmit gives you a
+   * random alias; replace the address at the end of this URL with it to keep the email out of the
+   * page source. Set to '' to only use the email app (mailto) fallback.
    */
-  formEndpoint: '',
+  formEndpoint: 'https://formsubmit.co/ajax/pii.kavach@gmail.com',
 };

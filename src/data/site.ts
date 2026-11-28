@@ -1,21 +1,13 @@
-/** Site name and navigation. Paths are relative to the site root, with a trailing slash. */
+/** Site name, the three products (menu, footer) and the scripts the कवच label cycles through. */
 export const site = {
   name: 'Kavach',
-  tagline: 'Kavach · PII redaction for India, on your own servers',
 };
 
-export const nav = [
-  { label: 'Relay for agents', path: 'relay/' },
-  { label: 'Voice', path: 'voice/' },
-  { label: 'Vision', path: 'vision/' },
-  { label: 'DPDP & security', path: 'dpdp/' },
-  { label: 'Pricing', path: 'pilot/' },
+export const products = [
+  { page: 'relay', path: 'relay/', name: 'AI agents', line: 'Use AI with customer data, safely' },
+  { page: 'voice', path: 'voice/', name: 'Calls', line: 'Private call recordings that stay useful' },
+  { page: 'vision', path: 'vision/', name: 'Documents', line: 'Share documents, not identities' },
 ];
 
-export const footerNav = [
-  { label: 'Relay for agents', path: 'relay/' },
-  { label: 'Voice', path: 'voice/' },
-  { label: 'Vision', path: 'vision/' },
-  { label: 'DPDP & security', path: 'dpdp/' },
-  { label: 'Pricing & pilot', path: 'pilot/' },
-];
+/** "Kavach" in each script, ending on the first one again so the loop is seamless. */
+export const scripts = ['कवच', 'ಕವಚ', 'கவசம்', 'కవచం', 'കവചം', 'কবচ', 'કવચ', 'ਕਵਚ', 'کوچ', 'कवच'];

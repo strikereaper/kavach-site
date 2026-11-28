@@ -1,7 +1,7 @@
 ---
 /**
- * Shared page shell: <head>, header, background grid, alphabet ribbon and footer.
- * Every page in src/pages wraps its sections in <Base>.
+ * Shared page shell: <head>, header with the Products menu, background grid and footer.
+ * Every page in src/pages wraps its section file in <Base>.
  */
 import '@fontsource-variable/anek-latin/wdth.css';
 import '@fontsource-variable/anek-devanagari';
@@ -18,33 +18,46 @@ import '@fontsource/mukta/600.css';
 import '@fontsource/mukta/700.css';
 import '@fontsource-variable/jetbrains-mono';
 import '@fontsource/noto-nastaliq-urdu/400.css';
-import '../styles/tokens.css';
-import '../styles/motion.css';
+import '@fontsource/noto-naskh-arabic/400.css';
+import '@fontsource/noto-naskh-arabic/600.css';
+import '../styles/site.css';
 import { u } from '../lib/url';
-import { nav, footerNav, site } from '../data/site';
-import { varnamala } from '../data/varnamala';
+import { site, products, scripts } from '../data/site';
 
+type Page = 'home' | 'relay' | 'voice' | 'vision' | 'dpdp' | 'pilot';
 interface Props {
   title: string;
   description: string;
-  /** The nav path of this page, e.g. 'relay/'. Empty for the home page. */
-  current?: string;
-  /** Rough page height in px, used to scatter the redaction sparks in the background grid. */
-  height?: number;
+  page: Page;
+  /** Height of the dotted background grid at the top of the page, in px. */
+  grid?: number;
+  /** Font stack for the page's body text. */
+  font?: string;
+  /** First line of the footer. */
+  tagline?: string;
+  /** Last line of the footer. */
+  note?: string;
 }
-const { title, description, current = '', height = 5000 } = Astro.props;
-const canonical = Astro.site ? new URL(u(current), Astro.site).toString() : undefined;
+const {
+  title,
+  description,
+  page,
+  grid = 1000,
+  font = "'Mukta', 'Anek Devanagari Variable', system-ui, sans-serif",
+  tagline = 'Kavach · Data privacy for Indian enterprises',
+  note = 'All examples use made-up data.',
+} = Astro.props;
 
-// Deterministic "random" so every build produces the same background.
-let seed = [...(current || 'home')].reduce((a, c) => a + c.charCodeAt(0), 7);
-const rnd = () => ((seed = (seed * 9301 + 49297) % 233280), seed / 233280);
-const sparks = Array.from({ length: Math.max(24, Math.floor(height / 110)) }, () => ({
-  left: (2 + Math.floor(rnd() * 58)) * 24 + 1,
-  top: (2 + Math.floor(rnd() * Math.max(4, Math.floor((height - 300) / 24)))) * 24 + 1,
-  delay: (rnd() * 8).toFixed(2),
-  dur: (7 + rnd() * 4).toFixed(1),
-}));
-const ribbon = varnamala.map((c, i) => ({ c, redact: i % 4 === 1, d: (rnd() * 7).toFixed(1) }));
+const path = page === 'home' ? '' : `${page}/`;
+const canonical = Astro.site ? new URL(u(path), Astro.site).toString() : undefined;
+const isProduct = page === 'relay' || page === 'voice' || page === 'vision';
+
+const navOff = 'color: #454A60; text-decoration: none';
+const navOn = 'color: #1E2C6B; text-decoration: underline; text-underline-offset: 6px; font-weight: 600';
+const cyFont = "'Anek Devanagari Variable', 'Anek Kannada Variable', 'Anek Tamil Variable', 'Anek Telugu Variable', 'Anek Malayalam Variable', 'Anek Bangla Variable', 'Anek Gujarati Variable', 'Anek Gurmukhi Variable', 'Noto Naskh Arabic', sans-serif";
+// On the pricing page, "Pricing" and "Book a demo" jump within the page, as in the design.
+const pricingHref = page === 'pilot' ? '#pricing' : u('pilot/') + '#pricing';
+const bookHref = page === 'pilot' ? '#book' : u('pilot/');
 ---
 <!doctype html>
 <html lang="en">
@@ -64,49 +77,51 @@ const ribbon = varnamala.map((c, i) => ({ c, redact: i % 4 === 1, d: (rnd() * 7)
 <link rel="icon" type="image/svg+xml" href={u('favicon.svg')}>
 </head>
 <body>
-<div class="kv-root">
+<div style={`font-family: ${font}; color: #161A2E; background: #F4F1E8; min-height: 100vh; position: relative; z-index: 0; overflow-x: clip`}>
 <div class="kv-prog" aria-hidden="true"></div>
-<div class="kv-gridbg" aria-hidden="true">
-{sparks.map((s) => <span class="kv-sig" style={`left: ${s.left}px; top: ${s.top}px; animation-delay: -${s.delay}s; animation-duration: ${s.dur}s`}></span>)}
-</div>
+<div class="kv-gridbg" aria-hidden="true" style={`height: ${grid}px`}></div>
 
 <header class="kv-head" style="position: sticky; top: 0; z-index: 40; background: rgba(244, 241, 232, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent">
 <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
-<a href={u('')} aria-label="Kavach home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--kv-ink)">
+<a href={u('')} aria-label="Kavach home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #161A2E">
 <svg aria-hidden="true" width="26" height="28" viewBox="0 0 26 28" fill="none"><path d="M13 1.5l11 4v8c0 6.2-4.6 11.2-11 13-6.4-1.8-11-6.8-11-13v-8z" stroke="#1E2C6B" stroke-width="2" stroke-linejoin="round"></path><path d="M13 8l1.8 3.7 3.7 1.8-3.7 1.8L13 19l-1.8-3.7-3.7-1.8 3.7-1.8z" fill="#1E2C6B"></path></svg>
 <span style="font-family: 'Anek Latin Variable', sans-serif; font-weight: 700; font-size: 25px; font-stretch: 90%; letter-spacing: -0.01em">Kavach</span>
-<span lang="hi" style="font-family: 'Anek Devanagari Variable', sans-serif; font-size: 17px; color: var(--kv-muted)">कवच</span>
+<span class="kv-cy" aria-hidden="true" style={`font-family: ${cyFont}; font-size: 17px; color: #5C6075`}><span class="kv-cy-in">{scripts.map((w) => <span>{w}</span>)}</span></span>
 </a>
-<nav class="kv-nav" aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; font-size: 16px; font-weight: 500">
-{nav.map((item) =>
-  item.path === current
-    ? <a href={u(item.path)} aria-current="page" style="color: var(--kv-indigo); text-decoration: underline; text-decoration-thickness: 2px; font-weight: 600">{item.label}</a>
-    : <a href={u(item.path)} style="color: var(--kv-ink-2); text-decoration: none">{item.label}</a>
-)}
-<a class="kv-btn" href={u('pilot/')} style="background: var(--kv-indigo); color: var(--kv-paper); text-decoration: none; padding: 11px 18px; border-radius: 6px; font-weight: 600">Book a pilot</a>
+<nav class="kv-nav" aria-label="Primary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; font-size: 16px; font-weight: 500">
+<a href={u('')} aria-current={page === 'home' ? 'page' : undefined} style={page === 'home' ? navOn : navOff}>Home</a>
+<div class="kv-dd">
+<a href={page === 'home' ? '#products' : u('') + '#products'} aria-haspopup="true" style={(isProduct ? navOn : navOff) + '; display: inline-flex; align-items: center; gap: 6px'}>Products<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<div class="kv-dd-panel">
+<div style="width: 330px; background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 10px; box-shadow: 0 24px 48px -24px rgba(22, 26, 46, 0.35); padding: 8px; display: flex; flex-direction: column">
+{products.map((p) => (
+<a class="kv-dd-item" href={u(p.path)} aria-current={page === p.page ? 'page' : undefined} style={'display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 6px; text-decoration: none; color: #161A2E' + (page === p.page ? '; background: #EFEBE0' : '')}><strong style="font-size: 16px">{p.name}</strong><span style="font-size: 14px; font-weight: 400; color: #5C6075">{p.line}</span></a>
+))}
+</div>
+</div>
+</div>
+<a href={page === 'home' ? '#industries' : u('') + '#industries'} style={navOff}>Industries</a>
+<a href={u('dpdp/')} aria-current={page === 'dpdp' ? 'page' : undefined} style={page === 'dpdp' ? navOn : navOff}>Security &amp; DPDP</a>
+<a href={pricingHref} aria-current={page === 'pilot' ? 'page' : undefined} style={page === 'pilot' ? navOn : navOff}>Pricing</a>
+<a class="kv-btn" href={bookHref} style="background: #1E2C6B; color: #FBFAF5; text-decoration: none; padding: 11px 18px; border-radius: 6px; font-weight: 600">Book a demo</a>
 </nav>
 </div>
 </header>
 
-<main>
 <slot />
-</main>
 
-<div class="kv-akshara" aria-hidden="true" style="overflow: hidden; border-top: 1px solid var(--kv-line); background: var(--kv-paper)">
-<div class="kv-ak-track" style="display: flex; width: max-content">
-{[0, 1].map(() => ribbon.map((r) => r.redact ? <span class="kv-ak kv-ak-r" style={`--d: -${r.d}s`}>{r.c}</span> : <span class="kv-ak">{r.c}</span>))}
-</div>
-</div>
-
-<footer style="border-top: 1px solid var(--kv-ink); background: var(--kv-khadi)">
-<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-size: 15px; color: var(--kv-muted)">
-<span>{site.tagline}</span>
-<nav class="kv-nav" aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 22px">
-{footerNav.map((item) => <a href={u(item.path)} style="color: var(--kv-ink-2)">{item.label}</a>)}
+<footer style="border-top: 1px solid #D9D3C3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-size: 15px; color: #5C6075">
+<span>{tagline}</span>
+<nav class="kv-foot" aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 20px 56px">
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #161A2E">Products</strong>{products.map((p) => <a href={u(p.path)} style="color: #454A60; text-decoration: none">{p.name}</a>)}</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #161A2E">Explore</strong><a href={u('')} style="color: #454A60; text-decoration: none">Home</a><a href={u('') + '#industries'} style="color: #454A60; text-decoration: none">Industries</a><a href={u('') + '#results'} style="color: #454A60; text-decoration: none">Results</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #161A2E">Get started</strong><a href={u('dpdp/')} style="color: #454A60; text-decoration: none">Security &amp; DPDP</a><a href={pricingHref} style="color: #454A60; text-decoration: none">Pricing</a><a href={bookHref} style="color: #454A60; text-decoration: none">Book a demo</a></div>
 </nav>
-<span>All examples use synthetic data.</span>
+<span>{note}</span>
 </div>
 </footer>
+
 </div>
 </body>
 </html>

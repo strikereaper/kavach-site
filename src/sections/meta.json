@@ -1,0 +1,50 @@
+{
+  "index": {
+    "title": "Kavach · PII redaction for Indian enterprises",
+    "description": "Kavach finds and redacts personally identifiable information (PII), like Aadhaar numbers, PANs, names, phone numbers and addresses, in your AI tools, calls and documents. It protects your customers’ PII and your organisation’s own, from employee records to vendor files, and it runs entirely inside your network.",
+    "grid": 1100,
+    "tagline": "Kavach · PII redaction for Indian enterprises",
+    "note": "All examples use made-up data.",
+    "rootFont": "'Mukta', 'Anek Devanagari Variable', 'Anek Kannada Variable', 'Anek Tamil Variable', 'Anek Telugu Variable', 'Anek Malayalam Variable', 'Anek Bangla Variable', 'Anek Gujarati Variable', 'Anek Gurmukhi Variable', 'Noto Nastaliq Urdu', system-ui, sans-serif"
+  },
+  "relay": {
+    "title": "Kavach for AI agents · PII redaction for LLMs and AI assistants",
+    "description": "AI assistants need context from customer, employee and company records to be useful. Kavach redacts the PII in that context before it reaches outside AI models, tools or partners. The AI still does its job, and the personal data stays private.",
+    "grid": 1000,
+    "tagline": "Kavach · Data privacy for Indian enterprises",
+    "note": "All examples use made-up data.",
+    "rootFont": "'Mukta', 'Anek Devanagari Variable', system-ui, sans-serif"
+  },
+  "voice": {
+    "title": "Kavach for calls · PII redaction for call recordings and live calls",
+    "description": "Customers read out account numbers, Aadhaar numbers and addresses on calls every day. Kavach redacts that spoken PII from live calls and recordings in 10 Indian languages, Hinglish and English, so recordings can be reviewed, shared, analysed and used for AI training safely.",
+    "grid": 1000,
+    "tagline": "Kavach · Data privacy for Indian enterprises",
+    "note": "All examples use made-up data.",
+    "rootFont": "'Mukta', 'Anek Devanagari Variable', system-ui, sans-serif"
+  },
+  "vision": {
+    "title": "Kavach for documents · PII redaction for scans, PDFs and DMS archives",
+    "description": "KYC files, claim forms, medical records and HR documents travel to partners, vendors and auditors every day. Kavach redacts the PII on them, from names and ID numbers to photos and signatures, and keeps everything else readable. You get the same file back, safe to share or use.",
+    "grid": 1000,
+    "tagline": "Kavach · Data privacy for Indian enterprises",
+    "note": "All documents shown are made-up samples.",
+    "rootFont": "'Mukta', 'Anek Devanagari Variable', 'Anek Tamil Variable', system-ui, sans-serif"
+  },
+  "dpdp": {
+    "title": "Kavach · PII redaction for DPDP compliance and data security",
+    "description": "The DPDP Act asks you to protect personal data (PII) with proper safeguards, whether it belongs to customers or your own employees. Kavach gives you two of the key ones, PII masking and tokenisation, with audit records to prove it. And because it runs inside your own network, it adds no new risk of its own.",
+    "grid": 900,
+    "tagline": "Kavach · Data privacy for Indian enterprises",
+    "note": "All examples use made-up data.",
+    "rootFont": "'Mukta', 'Anek Devanagari Variable', system-ui, sans-serif"
+  },
+  "pilot": {
+    "title": "Kavach · PII redaction pricing and demo",
+    "description": "Start with a 30-minute demo. If it fits, we’ll run a free 90-day pilot inside your environment, on your real calls, documents, DMS archives or AI traffic. Your data, and the PII in it, never comes to us.",
+    "grid": 900,
+    "tagline": "Kavach · Data privacy for Indian enterprises",
+    "note": "All examples use made-up data.",
+    "rootFont": "'Mukta', 'Anek Devanagari Variable', system-ui, sans-serif"
+  }
+}

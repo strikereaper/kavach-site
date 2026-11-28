@@ -17,28 +17,34 @@ Needs Node 22 or newer.
 
 | What you want to change | File |
 | --- | --- |
-| Use cases on the home page | `src/data/usecases.js` |
-| Benchmark table | `src/data/benchmark.js` |
-| Language picker samples | `src/data/languages.js` |
-| Navigation and site name | `src/data/site.ts` |
-| Pilot form email / endpoint | `src/config.ts` |
-| Colours and fonts | `src/styles/tokens.css` |
-| Animations | `src/styles/motion.css` |
-| Header, footer, background grid, alphabet ribbon | `src/layouts/Base.astro` |
-| Page content | `src/pages/*.astro` |
-| Interactive demo markup | `src/templates/<page>/*.html` |
-| Interactive demo behaviour | `src/logic/<page>.js` |
+| Text and layout of a page | `src/sections/<page>.html` (`index`, `relay`, `voice`, `vision`, `dpdp`, `pilot`) |
+| Page title, description, footer lines | `src/sections/meta.json` |
+| Interactive demos and their data (industries, languages, benchmark, form) | `src/logic/<page>.js` |
+| Header, Products menu, footer | `src/layouts/Base.astro` and `src/data/site.ts` |
+| Colours and animations | `src/styles/site.css` |
+| Where demo requests are emailed | `src/config.ts` |
 
-Most content edits only touch `src/data/` or the text in `src/pages/`.
+The section files are plain HTML. A few extras:
+
+- `href="~/voice/"` links inside the site. They work on GitHub Pages and on a custom domain.
+- `{{name}}`, `<sc-for>` and `<sc-if>` read values from the page's logic file.
+- `<!--island:name-->` marks a part that updates in the browser when someone clicks a demo.
 
 ### Design rules
 
-- **Indigo `#1E2C6B` means protected:** redaction bars, tokens, the primary button. Don't use it for decoration.
-- **Vermilion `#C2410C` means detected or needs attention:** raw PII highlights, the stamp, focus rings. Never use it for hover states.
+- **Indigo `#1E2C6B` means protected:** redaction bars, tokens, the primary button.
+- **Vermilion `#C2410C` / `#9A3412` means detected or needs attention:** raw PII highlights, the stamp, step numbers, focus rings.
 - **Khadi `#F4F1E8` is the ground.**
-- **One primary action site-wide:** "Book a pilot".
-- **Every demo toggle uses the labels "Original / Protected".**
+- **One primary action site-wide:** "Book a demo".
 - **Copy style:** no em dashes.
+
+## The demo request form
+
+"Send request" emails the request to `pii.kavach@gmail.com` through [FormSubmit](https://formsubmit.co), a free form-to-email relay that needs no account.
+
+- **One-time activation:** the first request sends an activation email to that inbox. Click the link in it, then resend the test request.
+- **Hide the address:** after activation, FormSubmit gives you a random alias. Put it in `formEndpoint` in `src/config.ts`, so the address isn't in the page source and attracts less spam.
+- **Fallback:** if the relay is down or not yet activated, the button opens the visitor's email app with the request filled in, as in the design.
 
 ## Publishing
 
@@ -50,13 +56,12 @@ Every push to `main` builds and deploys to GitHub Pages through `.github/workflo
 
 ## Before going live
 
-- [ ] Set the real address in `src/config.ts` (`contactEmail`), or a `formEndpoint` that accepts the pilot form as JSON.
-- [ ] Replace `[PRICE]` on the pilot page.
-- [ ] Replace `[LINK TO HARNESS]` on the home page.
+- [ ] Activate FormSubmit (see above) with a test request from the live site.
+- [ ] Replace `[LINK TO TEST METHOD]` on the home page (`src/sections/index.html`).
 - [ ] Quarterly: check the DPDP dates, benchmark numbers and pricing are still current.
 
 ## Browser support
 
-The scroll-linked animations (pinned story, armour plates, product walkthrough) use CSS scroll timelines. These work in Chrome, Edge and Safari 26 and later. Other browsers, and visitors with reduced motion turned on, see each section in its finished state.
+The scroll-linked animations (section reveals, drawing lines, benchmark bars, the reading-progress bar) use CSS scroll timelines. These work in Chrome, Edge and Safari 26 and later. Other browsers, and visitors with reduced motion turned on, see each section in its finished state.
 
 Fonts are self-hosted through Fontsource, so visitors' browsers make no requests to Google or any other third party.
