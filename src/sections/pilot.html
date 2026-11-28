@@ -24,7 +24,7 @@
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Work email<input type="email" name="email" required autocomplete="email" style="font: inherit; font-weight: 400; font-size: 17px; padding: 12px 14px; border: 1px solid #A9A291; border-radius: 6px; background: #FFFFFF; color: #161A2E"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Company<input type="text" name="company" required autocomplete="organization" style="font: inherit; font-weight: 400; font-size: 17px; padding: 12px 14px; border: 1px solid #A9A291; border-radius: 6px; background: #FFFFFF; color: #161A2E"></label>
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
-<legend style="font-size: 15px; font-weight: 600; padding: 0; margin-bottom: 10px">What would you like to protect?</legend>
+<legend style="font-size: 15px; font-weight: 600; padding: 0; margin-bottom: 10px">What would you like to protect? <span style="font-weight: 400; color: #5C6075">Choose any.</span></legend>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{needs}}" as="n" hint-placeholder-count="5"><button type="button" aria-pressed="{{n.on}}" onClick="{{n.pick}}" style="{{n.style}}">{{n.label}}</button></sc-for>
 </div>
@@ -37,7 +37,7 @@
 <div role="status" style="background: #FBFAF5; border: 1px solid #D9D3C3; border-radius: 10px; padding: 40px 32px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
 <svg aria-hidden="true" width="44" height="48" viewBox="0 0 26 28" fill="none"><path d="M13 1.5l11 4v8c0 6.2-4.6 11.2-11 13-6.4-1.8-11-6.8-11-13v-8z" stroke="#1E2C6B" stroke-width="2" stroke-linejoin="round"></path><path d="M8 14l3.5 3.5L18.5 10" stroke="#1E2C6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 <h2 style="margin: 0; font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: 32px; line-height: 1.05">Thanks, we’ll be in touch.</h2>
-<sc-if value="{{viaRelay}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #454A60">Your request has reached us. We’ll reply within one working day about {{wantLabel}}, focused on {{needLabel}}. If you don’t hear from us, write to <a href="mailto:pii.kavach@gmail.com" style="color: #1E2C6B; font-weight: 600">pii.kavach@gmail.com</a>.</p></sc-if><sc-if value="{{viaMail}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #454A60">Your email app should open with the request ready to send. Once it reaches us, we’ll reply within one working day about {{wantLabel}}, focused on {{needLabel}}. If nothing opened, write to <a href="mailto:pii.kavach@gmail.com" style="color: #1E2C6B; font-weight: 600">pii.kavach@gmail.com</a>.</p></sc-if>
+<sc-if value="{{viaRelay}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #454A60">Your request has reached us. We’ll revert to you shortly about {{wantLabel}}, focused on {{needLabel}}. If you don’t hear from us, write to <a href="mailto:pii.kavach@gmail.com" style="color: #1E2C6B; font-weight: 600">pii.kavach@gmail.com</a>.</p></sc-if><sc-if value="{{viaMail}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #454A60">Your email app should open with the request ready to send. Once it reaches us, we’ll revert to you shortly about {{wantLabel}}, focused on {{needLabel}}. If nothing opened, write to <a href="mailto:pii.kavach@gmail.com" style="color: #1E2C6B; font-weight: 600">pii.kavach@gmail.com</a>.</p></sc-if>
 <button class="kv-btn2" type="button" onClick="{{reset}}" style="font: inherit; font-weight: 600; font-size: 16px; background: transparent; color: #161A2E; border: 1px solid #161A2E; border-radius: 6px; padding: 11px 18px; cursor: pointer">Change my request</button>
 </div>
 </sc-if>
@@ -57,7 +57,7 @@
 </div>
 <div style="flex: 1 1 340px; min-width: 0; background: #1E2C6B; color: #FBFAF5; border-radius: 10px; padding: 30px; display: flex; flex-direction: column; gap: 16px">
 <strong style="font-family: 'Anek Latin Variable', sans-serif; font-weight: 650; font-stretch: 85%; font-size: 30px; line-height: 1.05">Get a quote</strong>
-<span style="font-size: 16px; line-height: 1.6; color: #C9CDE0">Fill in the short form at the top of this page and choose “Pricing”. We reply within one working day.</span>
+<span style="font-size: 16px; line-height: 1.6; color: #C9CDE0">Fill in the short form at the top of this page and choose “Pricing”. We’ll revert to you shortly.</span>
 <a class="kv-btn" href="#book" style="align-self: flex-start; background: #F4F1E8; color: #141C45; text-decoration: none; padding: 13px 22px; border-radius: 6px; font-weight: 600">Request pricing</a>
 <span style="font-size: 15px; color: #C9CDE0">Or write to us at <a href="mailto:pii.kavach@gmail.com?subject=Kavach%20pricing%20request" style="color: #FBFAF5; font-weight: 600">pii.kavach@gmail.com</a></span>
 </div>
